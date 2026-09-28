@@ -1,6 +1,6 @@
 # Pickers
 
-When the user has to choose something on the canvas, CTLib gives you the same frame the Combat Tools pickers use: a bar across the top with a title, a status line and Confirm and Cancel buttons, the rest of the scene dimmed with holes cut around what matters, and the rest of Foundry's UI tucked away. You write the choosing; CTLib draws the frame.
+When the user has to choose something on the canvas, CTLib gives you the same frame the Combat Tools pickers use: a bar across the top with a title, a status line and Confirm and Cancel buttons, the rest of the scene dimmed with holes cut around what matters, and the rest of Foundry's UI tucked away.
 
 Only one picker overlay is open at a time. Opening a new one closes the last.
 
