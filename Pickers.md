@@ -71,7 +71,7 @@ Animated marks that sit on tokens during a pick.
 
 ### runColoredTokenPicker
 
-`runColoredTokenPicker({ tokens, colorMap, hint })` asks the user to click one of `tokens`. Each is lit in its own colour from `colorMap`, a Map of token id to a CSS hex colour such as `'#d9a63f'`, and the hovered one brightens and gets arrows in its colour. It resolves with the chosen token, or `null` on Escape (or a right click, when the `cancelOnRightClick` config is on).
+`runColoredTokenPicker(options)` asks the user to click one token. Each candidate is lit in its own colour, and the hovered one brightens and gets arrows. It resolves with the chosen token, or `null` on Escape (or a right click, when the `cancelOnRightClick` config is on), and `null` straight away when there are no candidates.
 
 ```js
 const picked = await runColoredTokenPicker({
@@ -81,7 +81,21 @@ const picked = await runColoredTokenPicker({
 });
 ```
 
-It opens the picker bar with the title "Pick a Token" and `hint` as its status line.
+| Option | Default | What it does |
+|---|---|---|
+| `tokens` | | The tokens the user can pick from. |
+| `colorMap` | empty | A Map of token id to a CSS hex colour such as `'#d9a63f'`. A token not in it is lit blue. |
+| `hint` | `''` | The status line in the picker bar. |
+| `title` | "Pick a Token" | The bar's title. |
+| `arrowColor` | from `colorMap` | A function `(token) => number` for the hovered token's arrows, such as `(t) => t._getBorderColor()` to use its disposition colour. |
+| `autoPick` | `false` | When there's only one candidate, resolve with it without asking. |
+| `control` | `false` | Select the chosen token on the canvas, as if the user had clicked it outside a picker. |
+
+Combat Tools picks the source of an effect this way, with `autoPick` and `control` both on: a player who owns one token isn't asked at all.
+
+### hitToken
+
+`hitToken(point, tokens)` returns the first of `tokens` whose footprint covers a canvas point, or `null`. It's the test the pickers use for what's under the pointer, for a picker of your own that should behave the same.
 
 ### chooseFreeSquare
 

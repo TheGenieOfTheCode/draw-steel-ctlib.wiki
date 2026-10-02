@@ -28,4 +28,6 @@
 - [Settings Window](Settings-Window)
 - [Target Damage Panel](Target-Damage-Panel)
 - [Status Headers](Status-Headers)
+- [Portraits](Portraits)
+- [Damage Types and Resource Tokens](Damage-Types-and-Resource-Tokens)
 - [Utilities](Utilities)

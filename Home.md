@@ -2,7 +2,7 @@
 
 CTLib is a library module for Foundry VTT's Draw Steel system: the shared code the Combat Tools family of modules is built on, open for any module to use.
 
-It does nothing on its own. A module that depends on it gets canvas pickers, line of effect and cover checks, writes that work for players who don't own the document, a settings window base, a shared hook into the Target Damage panel, and a handful of Draw Steel helpers, without carrying its own copy of any of it.
+It does nothing on its own. A module that depends on it gets canvas pickers, line of effect and cover checks, writes that work for players who don't own the document, a settings window base, a shared hook into the Target Damage panel, token portraits, damage type icons, resource tokens, and a handful of Draw Steel helpers, without carrying its own copy of any of it.
 
 **Requires Foundry v14, the Draw Steel system, and [socketlib](https://foundryvtt.com/packages/socketlib).**
 
@@ -24,10 +24,13 @@ It does nothing on its own. A module that depends on it gets canvas pickers, lin
 | A settings window built from your registered settings | [Settings Window](Settings-Window) |
 | Adding to the Target Damage panel alongside other modules | [Target Damage Panel](Target-Damage-Panel) |
 | Your own header in the token's status list | [Status Headers](Status-Headers) |
+| Token portraits that ping and highlight their tokens | [Portraits](Portraits) |
+| Damage type icons and colours, and drawn resource tokens | [Damage Types and Resource Tokens](Damage-Types-and-Resource-Tokens) |
 | Theme colours, preview tokens and small utilities | [Utilities](Utilities) |
 
 ## Modules that use it
 
+- [Draw Steel: Battle Log](https://github.com/TheGenieOfTheCode/draw-steel-battle-log)
 - [Draw Steel: Combat Tools](https://github.com/TheGenieOfTheCode/draw-steel-combat-tools)
 - [Draw Steel: Death Tracker](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker)
 - [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers)
