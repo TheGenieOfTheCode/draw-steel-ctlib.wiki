@@ -30,4 +30,5 @@
 - [Status Headers](Status-Headers)
 - [Portraits](Portraits)
 - [Damage Types and Resource Tokens](Damage-Types-and-Resource-Tokens)
+- [Bug Reports](Bug-Reports)
 - [Utilities](Utilities)

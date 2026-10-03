@@ -5,7 +5,7 @@ Small round token portraits for chat cards, windows and log lines: one creature'
 ## Building faces
 
 ```js
-import { faceFromToken, groupFaces, faceChainHTML, activateFaces } from '../../draw-steel-ctlib/src/index.mjs';
+const { faceFromToken, groupFaces, faceChainHTML, activateFaces } = ctlib;
 
 const faces = targets.map((token) => faceFromToken(token));
 const html = faceChainHTML(faces);

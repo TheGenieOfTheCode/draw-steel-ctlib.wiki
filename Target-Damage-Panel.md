@@ -7,7 +7,7 @@ Nothing runs unless Target Damage is active.
 ## registerPanelDecorator
 
 ```js
-import { registerPanelDecorator, DSTD_ROW } from '../../draw-steel-ctlib/src/index.mjs';
+const { registerPanelDecorator, DSTD_ROW } = ctlib;
 
 registerPanelDecorator({
   id: 'my-module-badges',

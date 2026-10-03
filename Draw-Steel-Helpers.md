@@ -45,7 +45,7 @@ Helpers that know how the Draw Steel system stores things: squads, Stamina, size
 | `monsterFilter` | Predicate builders for filtering actors, listed below. |
 
 ```js
-import { monsterFilter as filter } from '../../draw-steel-ctlib/src/index.mjs';
+const { monsterFilter: filter } = ctlib;
 
 const goblinMinions = game.actors.filter((a) => filter.keyword('goblin')(a) && filter.isMinion(a));
 const onScene = canvas.tokens.placeables.filter(filter.onActor(filter.sameLevel(leader)));

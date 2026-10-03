@@ -3,7 +3,7 @@
 A player often needs to change a document they don't own: knocking back an enemy token, marking a monster, removing a condition someone else placed. Foundry refuses those writes. These functions make the write directly when the user owns the document, and otherwise ask the Director's client to make it over CTLib's socket.
 
 ```js
-import { safeUpdate, safeToggleStatusEffect } from '../../draw-steel-ctlib/src/index.mjs';
+const { safeUpdate, safeToggleStatusEffect } = ctlib;
 
 await safeUpdate(enemyToken.document, { x: 400, y: 600 });
 await safeToggleStatusEffect(enemyToken.actor, 'prone', { active: true });

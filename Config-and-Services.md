@@ -7,7 +7,7 @@ Two small registries let modules share values and functions through CTLib withou
 `config` is a set of named values with a default each. One module declares the value; whichever module owns the matching setting supplies it; anyone reads it.
 
 ```js
-import { config } from '../../draw-steel-ctlib/src/index.mjs';
+const { config } = ctlib;
 
 config.define('showDistances', true);                                        // the default
 config.provide('showDistances', () => game.settings.get('my-module', 'showDistances'));  // the live value
@@ -46,7 +46,7 @@ CTLib's own helpers read these. Combat Tools provides all of them from its setti
 `services` is a set of named functions. A module offers a function under a name; another calls it if it's there.
 
 ```js
-import { services } from '../../draw-steel-ctlib/src/index.mjs';
+const { services } = ctlib;
 
 services.provide('highlightSquad', (group) => { /* ... */ });
 

@@ -7,7 +7,7 @@ Any module can put its statuses under a header of its own.
 ## registerStatusGroup
 
 ```js
-import { registerStatusGroup } from '../../draw-steel-ctlib/src/index.mjs';
+const { registerStatusGroup } = ctlib;
 
 registerStatusGroup({
   key: 'my-module',

@@ -7,7 +7,7 @@ Only one picker overlay is open at a time. Opening a new one closes the last.
 ## beginPickerOverlay
 
 ```js
-import { beginPickerOverlay } from '../../draw-steel-ctlib/src/index.mjs';
+const { beginPickerOverlay } = ctlib;
 
 const overlay = beginPickerOverlay({
   title: 'Mark a Target',

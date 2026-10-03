@@ -2,12 +2,12 @@
 
 `SettingsSubmenu` is a settings window built from settings you've already registered. List the keys, and it lays them out with the right control for each, saves them together, and asks to reload the world only when a setting that needs it actually changed. It's the window every Combat Tools module uses, so yours will look like theirs.
 
-It extends Draw Steel's own application class, so it matches the system's look in both themes.
+It extends Draw Steel's own application class, so it matches the system's look in both themes. CTLib loads before the system, so it builds the class the first time a module asks for it: call `ctlib.settingsSubmenu()` from your module's code, which runs after the system has loaded.
 
 ## A minimal window
 
 ```js
-import { SettingsSubmenu } from '../../draw-steel-ctlib/src/index.mjs';
+const SettingsSubmenu = ctlib.settingsSubmenu();
 
 class MySettings extends SettingsSubmenu {
   static DEFAULT_OPTIONS = { id: 'my-module-settings', window: { title: 'My Module Settings' } };

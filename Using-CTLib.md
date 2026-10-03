@@ -1,6 +1,6 @@
 # Using CTLib
 
-CTLib is an ordinary Foundry module, so using it takes two steps: say your module needs it, then reach it from your code.
+CTLib is a Foundry library module, so using it takes two steps: say your module needs it, then reach it from your code.
 
 ## Declare the dependency
 
@@ -22,49 +22,45 @@ CTLib brings socketlib with it, so you don't need to list socketlib yourself unl
 
 ## Reach it from your code
 
-There are two ways in. Both reach the same single copy of the library, so state such as a registered service or a picker in progress is shared whichever way a module gets there.
+There are three ways in. All of them reach the same single copy of the library, so state such as a registered service or a picker in progress is shared whichever way a module gets there.
 
-### Import it (recommended)
+### The global (recommended)
 
-Import straight from CTLib's entry file with a path relative to your own file. Modules sit side by side in Foundry's `modules` folder, so from `modules/your-module/src/main.mjs` it is:
+CTLib is a library module, so Foundry loads it before the system and every ordinary module, and it sets a `ctlib` global as it loads. By the time your module's files run, it is already there:
 
 ```js
-import { safeUpdate, beginPickerOverlay, config, services } from '../../draw-steel-ctlib/src/index.mjs';
+const { safeUpdate, beginPickerOverlay, config, services } = ctlib;
 ```
 
-The browser loads each file once per address, and CTLib loads itself from that same file, so your import and CTLib's own code share one copy. This works from the moment your file runs, with no hook to wait for.
-
-A tidy habit is one small file in your module that re-exports CTLib, so the relative path is written once:
+A tidy habit is one small file in your module that takes what you need from CTLib, so it's written once:
 
 ```js
 // src/ctlib.mjs
-export * from '../../draw-steel-ctlib/src/index.mjs';
+export const { safeUpdate, beginPickerOverlay, config, services } = ctlib;
 ```
 
 Then everywhere else: `import { safeUpdate } from './ctlib.mjs';`
 
-A plain import fails if CTLib is missing, which takes your whole module down with it. That's what the `requires` entry above prevents. If your module only uses CTLib when it happens to be there, use a dynamic import inside a check instead:
+If your module only uses CTLib when it happens to be there, check for it first: `globalThis.ctlib?.safeUpdate`.
+
+### The api object
+
+The same exports are also on `game.modules.get('draw-steel-ctlib').api`:
 
 ```js
-if (game.modules.get('draw-steel-ctlib')?.active) {
-  const ctlib = await import('../../draw-steel-ctlib/src/index.mjs');
-}
+const lib = game.modules.get('draw-steel-ctlib').api;
+await lib.safeUpdate(token.document, { hidden: true });
 ```
 
-### Use the api object
+CTLib sets this during its own `init` hook. Modules run their `init` hooks one after another, so yours may run first and find `api` still empty. Read it in `setup`, `ready` or later, or use the global.
 
-Everything the entry file exports is also on `game.modules.get('draw-steel-ctlib').api`:
+### Importing CTLib's files
 
-```js
-const ctlib = game.modules.get('draw-steel-ctlib').api;
-await ctlib.safeUpdate(token.document, { hidden: true });
-```
-
-CTLib sets this during its own `init` hook. Modules run their `init` hooks one after another, so yours may run first and find `api` still empty. Read it in `setup`, `ready` or later, or import instead.
+Before 1.2.0 there was no global, so modules imported `src/index.mjs` directly. That file still works, but avoid it in new code: a relative path such as `../../draw-steel-ctlib/src/index.mjs` breaks on hosts that serve each module from its own versioned address, such as The Forge.
 
 ## When things run
 
-CTLib loads after the Draw Steel system, so its classes can build on the system's (the [Settings Window](Settings-Window) base extends Draw Steel's application class).
+CTLib loads before the Draw Steel system and touches nothing of it while loading. Anything that needs the system is built the first time you ask for it: the [Settings Window](Settings-Window) base class comes from `ctlib.settingsSubmenu()`, which you call from your own module's code, after the system has loaded.
 
 Registration calls, such as `config.define`, `services.provide`, `registerPanelDecorator` and `registerStatusGroup`, only store what you give them. They're safe at the top level of a file or in any hook. Calls that touch the canvas, the grid or documents need a ready canvas, the same as any Foundry code.
 
