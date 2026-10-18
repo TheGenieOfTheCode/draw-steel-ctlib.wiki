@@ -1,6 +1,6 @@
 # Portraits
 
-Small round token portraits for chat cards, windows and log lines: one creature's face, or a chain of them for a squad, with the captain marked and the minions drawn smaller. Clicking one pings its token and hovering one highlights it on the canvas, the same way in every module that uses them.
+Small round token portraits for chat messages, windows and log lines: one creature's face, or a chain of them for a squad, with the captain marked and the minions drawn smaller. Clicking one pings its token and hovering one highlights it on the canvas, the same way in every module that uses them.
 
 ## Building faces
 
