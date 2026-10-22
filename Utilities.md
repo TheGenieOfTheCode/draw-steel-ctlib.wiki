@@ -35,6 +35,9 @@ Death Tracker can hide fallen creatures from the map. A token registered as a pr
 | `activateTokenLayer()` | Switches the canvas to the token layer. |
 | `getWindowById(id)` | An open application window with that id, from either of Foundry's window registries, or `null`. |
 | `normalizeCollection(collection)` | An array from an array, Set, Foundry Collection or plain object. |
+| `reducedEffects()` | `true` when the operating system asks for reduced motion or Foundry runs in Low performance mode. |
+
+`reducedEffects()` is the place to check before an animation that isn't needed to understand what happened. For stylesheets, CTLib also puts the `ctlib-reduced-effects` class on `<body>` whenever the canvas loads with it on.
 
 ## Related Pages
 

@@ -43,6 +43,8 @@ A world setting is left out for players, so a window with `restricted: false` sh
 
 Each setting gets its control from how it's registered: a checkbox for `Boolean`, a dropdown when it has `choices`, a slider when it has `range`, a number box for any other `Number`, and a text box otherwise. A setting with `requiresReload: true` shows a Reload badge.
 
+A setting registered with `requiresModule: 'module-id'` (or `{ id, label }`) shows a badge saying whether that module is active, installed but off, or missing, here and in Foundry's own settings window. Until the module is active, the setting is greyed out and locked. Read it with `ctlib.requiredSetting(namespace, key)`, which gives `false` while the module isn't active, whatever was saved.
+
 For an image path with a file browser and preview, override `_buildEntry`:
 
 ```js

@@ -21,6 +21,23 @@ await safeToggleStatusEffect(enemyToken.actor, 'prone', { active: true });
 | `safeToggleStatusEffect(actor, statusId, options = {})` | `actor.toggleStatusEffect(statusId, options)`. Takes an Actor: Foundry's TokenDocument has no such method. |
 | `safeTeleport(tokenDoc, x, y)` | Releases all controlled tokens, then moves the token with `safeUpdate`. |
 
+## The Primary Director
+
+Every Draw Steel module built on CTLib runs its Director side on one Director: the **Primary Director**, picked in CTLib's settings. The first Director to load claims the seat, and while the chosen Director is logged out, Foundry's active GM stands in. The writes above go to that Director too.
+
+| Function | What it does |
+|---|---|
+| `primaryGM()` | The User acting as Primary Director right now, or `null` with no Director logged in. |
+| `isPrimaryGM()` | `true` on the Primary Director's client. Gate world-changing hooks on it so only one client acts. |
+| `executeAsDirector(socket, handler, ...args)` | Runs a handler of your own socketlib socket on the Primary Director's client. |
+
+```js
+Hooks.on('updateCombat', (combat, changes) => {
+  if (!ctlib.isPrimaryGM()) return;
+  // only one client gets here
+});
+```
+
 ## Flags on modules that aren't enabled
 
 `document.setFlag`, `getFlag` and `unsetFlag` throw when the scope belongs to a module that isn't active. `safeSetFlag` and `safeUnsetFlag` write the flag path directly instead, so they work on any scope, including one left behind by a module the world has since turned off. To read such a flag without throwing, read the raw data: `doc.flags?.['other-module']?.key`.

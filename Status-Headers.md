@@ -27,6 +27,18 @@ registerStatusGroup({
 
 A status listed in `statuses` goes to that group even when another group's `match` would also take it. That's how one module can take a single status out of another module's family. Register at any time before the HUD is first opened; top level or `init` is fine.
 
+## groupStatuses
+
+A module that draws its own list of statuses can sort it the same way:
+
+```js
+for (const { key, label, statuses } of ctlib.groupStatuses(ids)) {
+  // label may be a localization key: game.i18n.localize(label)
+}
+```
+
+It returns the groups in header order, each with the ids from your list that belong to it. Groups with none of your ids are left out.
+
 ## The groups CTLib keeps
 
 | Order | Header | Holds |
