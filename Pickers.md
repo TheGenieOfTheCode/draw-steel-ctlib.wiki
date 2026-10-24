@@ -34,8 +34,15 @@ const overlay = beginPickerOverlay({
 | `onConfirm`, `onCancel` | `null` | Called when a button is clicked. |
 | `extraButtons` | `[]` | More buttons before Confirm: `{ label, icon, kbd, tooltip, className, onClick }`. |
 | `buttonGrid` | `false` | Lay the buttons out in a grid, for pickers with many. |
+| `controls` | `[]` | Rows for the ? badge: `{ input, action }`, as text or lang keys. List what your picker reacts to that no button shows. |
+| `onRightClick` | `null` | Called on a right-click on the map. A right press that moves before release is Foundry moving the view and doesn't count, so right-drag keeps working during your pick. |
+| `cancelOnRightClick` | `false` | Add a "Right-click: Cancel" row. Pass whether your `onRightClick` cancels. |
+| `rightDragPans` | `true` | List right-drag as moving the view. Set it to `false` only if your picker uses the right button some other way. |
+| `scrollZooms` | `true` | List scroll as zooming. |
 
 The Confirm and Cancel buttons show Enter and Escape, but the overlay doesn't listen for keys: handle them in your picker and call the same functions.
+
+Every bar ends with a round ? badge. Hovering it shows your `controls` rows, then the map controls Foundry keeps during a pick: right-drag and the arrow keys to move the view, scroll to zoom. Leave out anything a button already shows, like Enter and Escape.
 
 It returns a handle:
 
@@ -53,6 +60,7 @@ It returns a handle:
 |---|---|
 | `endPickerOverlay(focus = null)` | Closes the overlay and pans back to where the view was. Pass a point `{ x, y }` to pan there instead. Safe to call when nothing is open. |
 | `revealPickerUi()` | Brings Foundry's UI back without closing the picker, for when your picker opens a dialog. |
+| `watchRightClick(callback)` | Calls `callback` on a right-click on the map, ignoring right-drags, and returns a function that stops watching. The same test as `onRightClick`, for a picker without the bar. |
 
 ## Marks on tokens
 
