@@ -35,7 +35,7 @@ Rather than reading the hex values, give an element the class `ctlib-dmg-<type>`
 
 | Function | Returns |
 |---|---|
-| `damageTypeIconHTML(type, { className = '' })` | An `<i>` with the type's icon, colour classes and a tooltip naming the type. An empty or missing `type` gives the untyped icon; a type CTLib doesn't know gives `''`. |
+| `damageTypeIconHTML(type, { className = '' })` | An `<i>` with the type's icon, colour classes and a [rich tooltip](Rich-Tooltips) naming the type. An empty or missing `type` gives the untyped icon; a type CTLib doesn't know gives `''`. |
 | `damageTypeLabel(type)` | The type's name in the user's language: the system's own label when it has one, CTLib's for `untyped`, `healing` and `temporary`. An empty `type` reads as untyped. |
 
 ## Resource tokens

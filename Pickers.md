@@ -32,7 +32,7 @@ const overlay = beginPickerOverlay({
 | `onUiToggle` | `null` | Called with `true` when the UI is hidden, `false` when shown. |
 | `showConfirm`, `showCancel` | `true` | Show those buttons. |
 | `onConfirm`, `onCancel` | `null` | Called when a button is clicked. |
-| `extraButtons` | `[]` | More buttons before Confirm: `{ label, icon, kbd, tooltip, className, onClick }`. |
+| `extraButtons` | `[]` | More buttons before Confirm: `{ label, icon, kbd, tooltip, className, onClick }`. An entry that is an array of two buttons stacks them in one column, like the Area Picker's Raise over Lower. |
 | `buttonGrid` | `false` | Lay the buttons out in a grid, for pickers with many. |
 | `controls` | `[]` | Rows for the ? badge: `{ input, action }`, as text or lang keys. List what your picker reacts to that no button shows. |
 | `onRightClick` | `null` | Called on a right-click on the map. A right press that moves before release is Foundry moving the view and doesn't count, so right-drag keeps working during your pick. |
@@ -75,6 +75,24 @@ Animated marks that sit on tokens during a pick.
 
 `color` is a number such as `0x66aaff`. Leave it out and the mark takes the token's disposition colour, like Foundry's own target marks. `alphaMult` fades a mark, for candidates that are allowed but not suggested. Calling either again for the same token updates its colour and fade.
 
+### Paths
+
+A path is an animated line through grid squares that belongs to a token, such as the way an effect reaches it through an opening (see `openingPath` in [Line of Effect and Cover](Line-of-Effect-and-Cover#who-can-be-targeted)).
+
+| Function | What it does |
+|---|---|
+| `setPickerPath(token, points, color = 0xa060ff, { style, colors, key, lit })` | Draws a path through `points`, squares as `{ i, j }` grid offsets, row then column. Setting it again for the same key replaces it. |
+| `lightPickerPath(token, lit)` | Brightens or fades the path keyed by `token`'s id. |
+
+| Option | Default | What it does |
+|---|---|---|
+| `style` | `'wisp'` | `'wisp'` for one drifting strand, or `'helix'` for strands twisting around each other, as for a chain from target to target. |
+| `colors` | `null` | One colour per helix strand. |
+| `key` | the token's id | Lets one token carry more than one path. |
+| `lit` | `false` | Start bright. |
+
+A path stays faint until it's lit: by `lit` or `lightPickerPath`, while its token has an arrow or a target mark, or while the user targets it. With `reducedEffects()` on, paths are drawn as plain lines with an arrowhead. `clearPickerArrows()` removes paths too.
+
 ## Ready made pickers
 
 ### runColoredTokenPicker
@@ -98,6 +116,7 @@ const picked = await runColoredTokenPicker({
 | `arrowColor` | from `colorMap` | A function `(token) => number` for the hovered token's arrows, such as `(t) => t._getBorderColor()` to use its disposition colour. |
 | `autoPick` | `false` | When there's only one candidate, resolve with it without asking. |
 | `control` | `false` | Select the chosen token on the canvas, as if the user had clicked it outside a picker. |
+| `preselect` | `null` | A candidate to start with: it's lit and marked, and Enter or Confirm picks it. Clicking another token still picks that one. Ignored when it isn't one of `tokens`. |
 
 Combat Tools picks the source of an effect this way, with `autoPick` and `control` both on: a player who owns one token isn't asked at all.
 

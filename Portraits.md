@@ -22,7 +22,7 @@ const html = faceChainHTML(faces);
 | `captain` | Whether it's the captain of its squad in the current combat. |
 | `squadId` | The id of its squad's combatant group, or `null`. |
 | `faded` | Draw it greyed out, for a creature that's only possibly involved. |
-| `tooltip` | The tooltip, or `null` for the name. |
+| `tooltip` | A line under the name in the face's [rich tooltip](Rich-Tooltips), or `null` for the name alone. |
 
 Faces are plain objects, so you can build one by hand too. Only `src` is required; a face without a `tokenUuid` still shows and says it's not on this scene when clicked, using its `name`.
 

@@ -8,7 +8,7 @@ Helpers that know how the Draw Steel system stores things: squads, Stamina, size
 |---|---|
 | `getSquadGroup(actor)` | The squad combat group the actor's combatant belongs to in the current combat, or `null`. |
 | `snapStamina(actor)` | A snapshot to undo damage with: `{ prevValue, prevTemp, squadGroup, prevSquadHP, squadCombatantIds, squadTokenIds }`. Take it before applying damage. |
-| `undoDamage(actor, snapshot)` | Puts the actor's Stamina, temporary Stamina and its squad's Stamina pool back as the snapshot recorded them. |
+| `undoDamage(actor, snapshot)` | Puts the actor's Stamina, temporary Stamina and its squad's Stamina pool back as the snapshot recorded them. The updates carry the `dsblUndo: true` option, so an update hook can tell an undo from healing. |
 | `damageBatch(fn)` | Runs `fn` and returns its result, marking that damage is being applied in a batch while it runs. Death Tracker waits for a batch to finish before deciding who dies, so wrap several damage applications that belong together. |
 
 ## Size, movement and forced movement
@@ -62,6 +62,17 @@ const onScene = canvas.tokens.placeables.filter(filter.onActor(filter.sameLevel(
 | `sameOrganization(source)` | Shares its organization. |
 | `sameKeywords(source)` | Has exactly the same keywords. |
 | `onActor(fn)` | Wraps an actor predicate so it takes tokens. |
+
+## Action tracker
+
+`actions` records which of its main action, maneuver, move and triggered action each combatant has spent this round, and shows them as pips on the combat tracker. It does nothing until a module turns it on with `actions.enable(moduleId)`. From then on, using an ability on a creature's turn spends that kind of action, a minion squad spends its main action together, deleting the ability's chat message gives it back, a creature's turn start frees its main action, maneuver and move, and a new round frees its triggered action. Owners can click a pip to switch it. A chat message with the `granted` flag under CTLib's scope spends nothing.
+
+| Function | What it does |
+|---|---|
+| `actions.enable(moduleId)` | Turns the tracker on. |
+| `actions.get(target)` | The state for a token, actor or combatant: `{ main, maneuver, move, triggered, mainFree, minion, onTurn }`, or `null` when it isn't in a combat. `main` is `null` while free, else what it was spent as. |
+| `actions.spend(target, kind, { source, force })` | Spends `'main'`, `'maneuver'`, `'move'` or `'triggered'`, using the main action when the maneuver or move is already spent. Returns the slot spent, or `null`. `source` names the spender for `refund`; `force` marks it spent even when nothing is left. |
+| `actions.refund(target, { source, slot })` | Frees what `source` spent, or one `slot`. Returns the freed slots. |
 
 ## Related Pages
 

@@ -12,13 +12,20 @@ Add CTLib to `relationships.requires` in your `module.json`. Foundry then offers
     {
       "id": "draw-steel-ctlib",
       "type": "module",
-      "manifest": "https://github.com/TheGenieOfTheCode/draw-steel-ctlib/releases/latest/download/module.json"
+      "manifest": "https://github.com/TheGenieOfTheCode/draw-steel-ctlib/releases/latest/download/module.json",
+      "compatibility": { "minimum": "1.5.0" }
     }
   ]
 }
 ```
 
+Set `minimum` to the oldest CTLib version with everything your module uses.
+
 CTLib brings socketlib with it, so you don't need to list socketlib yourself unless your own code uses it.
+
+### When your module can't turn on
+
+Foundry won't run a module whose required module is missing or older than its `minimum`, and doesn't say which one. For every module that requires CTLib, CTLib checks this when the world loads and, if something is wrong, whispers the Director a chat message and shows a warning naming the module, what it needs, and how to fix it. It tells each Director once per module version and problem.
 
 ## Reach it from your code
 
@@ -66,7 +73,7 @@ Registration calls, such as `config.define`, `services.provide`, `registerPanelD
 
 ## Stability
 
-CTLib is young and its version starts at 0.x. Names on these pages may still change between minor versions while the family of modules settles; changes will be listed in each release's notes. Anything not listed on these pages is internal and may change without notice.
+Names on these pages may still change between minor versions while the family of modules settles; changes are listed in each release's notes. Anything not listed on these pages is internal and may change without notice.
 
 ## Related Pages
 

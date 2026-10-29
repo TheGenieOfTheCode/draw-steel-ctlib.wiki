@@ -25,7 +25,7 @@ Reading a key that was never defined returns `undefined` and logs one warning fo
 
 ### Keys CTLib defines
 
-CTLib's own helpers read these. Combat Tools provides all of them from its settings; without it, the defaults apply.
+CTLib's own helpers read these. Combat Tools provides all but the four height keys from its settings; without a provider, the default applies.
 
 | Key | Default | Read by |
 |---|---|---|
@@ -40,6 +40,10 @@ CTLib's own helpers read these. Combat Tools provides all of them from its setti
 | `debugMode` | `false` | Extra console logging in a few helpers |
 | `cancelOnRightClick` | `false` | `pickCanvasTarget()` |
 | `autoConfirmSelection` | `false` | Pickers that can confirm themselves once the choice is complete |
+| `lineOfEffect3d` | `true` | Line of effect and cover count height, wall heights, floors and solid terrain. Off, they're flat. See [Line of Effect and Cover](Line-of-Effect-and-Cover#height) |
+| `flanking3d` | `true` | Adjacency and opposite sides for the system's flanking count height, while `lineOfEffect3d` is on too |
+| `range3d` | `true` | `tokFootprintDist()` adds the height between two creatures |
+| `wallHeightMovement` | `true` | A dragged token is stopped only by walls whose height reaches it |
 
 ## Services
 
@@ -74,10 +78,17 @@ These are how Combat Tools and Death Tracker reach each other. You're welcome to
 | `endGrab` | Combat Tools |
 | `isHiddenFrom` | Combat Tools. CTLib's `getValidTargets` asks it whether a token is hidden from the caster |
 | `resolveTokenVisibility` | Combat Tools |
+| `abilityResolving`, `reapplyDamageRow`, `redealDamageRow` | Combat Tools |
+| `applyAutoEnrichers`, `undoAutoEnrichers`, `settleOthersEnrichers`, `areaEnrichersPending` | Combat Tools |
+| `flatTakesOver`, `settleChainTargets`, `syncEmptyPanel` | Combat Tools |
 | `deathTrackerActive`, `minionOverrideActive` | Death Tracker |
 | `noteDamageCause`, `reportSquadDamage`, `resolveDeathsNow` | Death Tracker |
+| `settleDeaths` | Death Tracker. `settleDeaths(timeout = 120000)` resolves `true` once pending deaths have settled, or `false` when `timeout` milliseconds pass first. A player's call is relayed to the Director |
 | `deathMessagesFor`, `deathSavedSquad`, `forgetDeathSavedSquad` | Death Tracker |
-| `isHidingDefeated`, `markPendingRevival` | Death Tracker |
+| `deathGroupFor` | Death Tracker. `deathGroupFor(tokenId)` lists the ids of the tokens that fell together with that one and are still defeated, `[]` when it isn't defeated |
+| `canUndoCausedDeath`, `undoCausedDeath` | Death Tracker. `canUndoCausedDeath()` says whether this user may undo a death they caused; `undoCausedDeath(tokenUuid)` undoes that token's death, through the Director for a player, and returns `false` when the user may not |
+| `isHidingDefeated`, `markPendingRevival`, `announcePendingRevival`, `reviveCombatant` | Death Tracker |
+| `revivalHoverPreview` | Death Tracker. `revivalHoverPreview(element, getTokenIds)` shows and highlights the fallen tokens `getTokenIds()` returns while the pointer is over `element` |
 
 ## Related Pages
 

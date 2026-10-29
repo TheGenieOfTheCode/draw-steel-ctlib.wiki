@@ -20,6 +20,7 @@
 - [Pickers](Pickers)
 - [Line of Effect and Cover](Line-of-Effect-and-Cover)
 - [Grid and Walls](Grid-and-Walls)
+- [Terrain](Terrain)
 - [Materials and Tags](Materials-and-Tags)
 
 ---
@@ -29,6 +30,7 @@
 - [Target Damage Panel](Target-Damage-Panel)
 - [Status Headers](Status-Headers)
 - [Portraits](Portraits)
+- [Rich Tooltips](Rich-Tooltips)
 - [Damage Types and Resource Tokens](Damage-Types-and-Resource-Tokens)
 - [Bug Reports](Bug-Reports)
 - [Utilities](Utilities)

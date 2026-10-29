@@ -9,7 +9,7 @@ await safeUpdate(enemyToken.document, { x: 400, y: 600 });
 await safeToggleStatusEffect(enemyToken.actor, 'prone', { active: true });
 ```
 
-**A Director must be logged in** for the socket route to work. With no GM connected, a player's write to a document they don't own fails, the same as it would without CTLib.
+**A Director must be logged in** for the socket route to work. With no Director connected, a player's write to a document they don't own fails, the same as it would without CTLib.
 
 | Function | What it does |
 |---|---|
@@ -65,7 +65,7 @@ Setting a nested key to `undefined` or merging an object never removes anything 
 | `'delete'` | `uuid` | `safeDelete` |
 | `'addTags'`, `'removeTags'` | `uuid`, `tags` | Tag changes, see [Materials and Tags](Materials-and-Tags) |
 | `'status'` | `uuid` (an Actor), `effectId`, `active` | `safeToggleStatusEffect` |
-| `'stamina'` | `uuid`, `prevValue`, `prevTemp`, `squadGroupUuid`, `prevSquadHP`, `wasDeadBefore` | Restores Stamina and the squad's pool. Skipped when `wasDeadBefore` is set. |
+| `'stamina'` | `uuid`, `prevValue`, `prevTemp`, `squadGroupUuid`, `prevSquadHP`, `wasDeadBefore` | Restores Stamina and the squad's pool, with the `dsblUndo: true` update option so logs can tell it from healing. Skipped when `wasDeadBefore` is set. |
 
 ## Related Pages
 

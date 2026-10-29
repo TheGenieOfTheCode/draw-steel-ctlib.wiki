@@ -6,6 +6,8 @@ Draw Steel gives walls and objects a material that decides what it costs to brea
 
 A tag is a short text label on a wall, tile or token. When the [Tagger](https://foundryvtt.com/packages/tagger) module is active these functions use it; otherwise they keep the tags themselves in the `tags` flag under CTLib's scope, `draw-steel-ctlib`, so scenes built with or without Tagger read the same way. Tags kept under Combat Tools' scope by older versions are still read.
 
+Tags CTLib saved while Tagger was off are still read once Tagger is on, and move into Tagger the next time CTLib adds or removes tags on that object.
+
 | Function | What it does |
 |---|---|
 | `hasTags(obj, tag)` | Whether `obj` has `tag`, or every tag in an array. |
@@ -16,7 +18,14 @@ A tag is a short text label on a wall, tile or token. When the [Tagger](https://
 
 `obj` can be a placeable or its document.
 
-Tags CTLib reads: a material name (`glass`, `wood`, `stone`, `metal`, or a custom material), `obstacle` for things that block movement, `broken` for an obstacle that has been broken through, and `wall-block-` followed by an id for the tile and walls of one wall block.
+| Function | What it does |
+|---|---|
+| `tagsOf(obj)` | Every tag on `obj` as a Set, from Tagger and from the `tags` flag under CTLib's, Combat Tools' and Tagger's scopes together. |
+| `materialOf(tags)` | The first material in a Set of tags, or `'wood'` when there is none. |
+
+Tags CTLib reads: a material name (`glass`, `wood`, `stone`, `metal`, or a custom material), `obstacle` for things that block movement, `breakable` for an obstacle that can be broken through, `broken` for an obstacle that has been broken through, and `wall-block-` followed by an id for the tile and walls of one wall block.
+
+A solid block from the [Terrain](Terrain) region behavior takes its material from the behavior's **Material** field instead of a tag.
 
 ## Materials
 
