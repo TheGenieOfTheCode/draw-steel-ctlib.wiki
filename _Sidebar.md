@@ -27,6 +27,7 @@
 
 **Interface**
 - [Settings Window](Settings-Window)
+- [Apply and Undo](Apply-and-Undo)
 - [Target Damage Panel](Target-Damage-Panel)
 - [Status Headers](Status-Headers)
 - [Portraits](Portraits)

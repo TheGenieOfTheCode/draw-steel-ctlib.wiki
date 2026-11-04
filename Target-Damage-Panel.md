@@ -1,5 +1,7 @@
 # Target Damage Panel
 
+This page is for Draw Steel 1.1. On Draw Steel 1.2, the system puts a section for each target in the chat message with its own apply buttons, and Target Damage should be left off; see [Apply and Undo](Apply-and-Undo) for the hooks there.
+
 [Draw Steel: Target Damage](https://foundryvtt.com/packages/draw-steel-target-damage) adds a panel to ability messages for applying damage to each target. Several modules add to that panel, and the panel redraws often. CTLib watches it once for all of them and runs every module's additions in a fixed order, each time it's drawn or changes, so modules don't fight over it or each keep their own watcher.
 
 Nothing runs unless Target Damage is active.
@@ -85,3 +87,4 @@ Leave room between these when you choose a priority.
 ## Related Pages
 
 - [Using CTLib](Using-CTLib)
+- [Apply and Undo](Apply-and-Undo)

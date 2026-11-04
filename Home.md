@@ -2,7 +2,7 @@
 
 CTLib is a library module for Foundry VTT's Draw Steel system: the shared code the Combat Tools family of modules is built on, open for any module to use.
 
-A module that depends on it gets canvas pickers, line of effect and cover checks that count height, terrain, writes that work for players who don't own the document, a settings window base, rich tooltips, a shared hook into the Target Damage panel, token portraits, damage type icons, resource tokens, and a handful of Draw Steel helpers, without carrying its own copy of any of it.
+A module that depends on it gets canvas pickers, line of effect and cover checks that count height, terrain, writes that work for players who don't own the document, a settings window base, rich tooltips, apply hooks and an undo journal for the target sections of Draw Steel 1.2, a shared hook into the Target Damage panel on Draw Steel 1.1, token portraits, damage type icons, resource tokens, and a handful of Draw Steel helpers, without carrying its own copy of any of it.
 
 **Requires Foundry v14, the Draw Steel system, and [socketlib](https://foundryvtt.com/packages/socketlib).**
 
@@ -12,6 +12,7 @@ A module that depends on it gets canvas pickers, line of effect and cover checks
 - Flanking counts height, and so does range in modules that use CTLib, so a flier 5 squares up is out of melee reach.
 - A dragged token is stopped only by walls tall enough to reach it.
 - Scenes get a **Terrain** region behavior for solid blocks and pits, and use DS Terrain Designer's ground heights. See [Terrain](Terrain).
+- On Draw Steel 1.2, each apply button in a target's section gets an undo beside it, a chat message with several targets gets an **Apply All Damage** button, and players can apply on their own chat messages through the Director. See [Apply and Undo](Apply-and-Undo).
 - When a Draw Steel module can't turn on because a module it needs is missing or too old, the Director is told which one and how to fix it.
 
 ## Where to start
@@ -31,7 +32,8 @@ A module that depends on it gets canvas pickers, line of effect and cover checks
 | Wall materials and tags | [Materials and Tags](Materials-and-Tags) |
 | Squads, Stamina, abilities, power rolls, monster filters, the action tracker | [Draw Steel Helpers](Draw-Steel-Helpers) |
 | A settings window built from your registered settings, and a layout for your settings tab | [Settings Window](Settings-Window) |
-| Adding to the Target Damage panel alongside other modules | [Target Damage Panel](Target-Damage-Panel) |
+| Apply hooks, the undo journal and one target's damage on Draw Steel 1.2 | [Apply and Undo](Apply-and-Undo) |
+| Adding to the Target Damage panel alongside other modules, on Draw Steel 1.1 | [Target Damage Panel](Target-Damage-Panel) |
 | Your own header in the token's status list | [Status Headers](Status-Headers) |
 | Token portraits that ping and highlight their tokens | [Portraits](Portraits) |
 | Tooltips in the system's item layout | [Rich Tooltips](Rich-Tooltips) |

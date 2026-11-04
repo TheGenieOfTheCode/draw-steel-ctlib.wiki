@@ -78,7 +78,8 @@ These are how Combat Tools and Death Tracker reach each other. You're welcome to
 | `endGrab` | Combat Tools |
 | `isHiddenFrom` | Combat Tools. CTLib's `getValidTargets` asks it whether a token is hidden from the caster |
 | `resolveTokenVisibility` | Combat Tools |
-| `abilityResolving`, `reapplyDamageRow`, `redealDamageRow` | Combat Tools |
+| `abilityResolving` | Combat Tools |
+| `reapplyDamageRow`, `redealDamageRow`, `undoDamageRow` | Combat Tools while Target Damage is on, on Draw Steel 1.1. CTLib on Draw Steel 1.2 with Target Damage off; see [Apply and Undo](Apply-and-Undo#one-targets-damage) |
 | `applyAutoEnrichers`, `undoAutoEnrichers`, `settleOthersEnrichers`, `areaEnrichersPending` | Combat Tools |
 | `flatTakesOver`, `settleChainTargets`, `syncEmptyPanel` | Combat Tools |
 | `deathTrackerActive`, `minionOverrideActive` | Death Tracker |
