@@ -21,15 +21,15 @@ await safeToggleStatusEffect(enemyToken.actor, 'prone', { active: true });
 | `safeToggleStatusEffect(actor, statusId, options = {})` | `actor.toggleStatusEffect(statusId, options)`. Takes an Actor: Foundry's TokenDocument has no such method. |
 | `safeTeleport(tokenDoc, x, y)` | Releases all controlled tokens, then moves the token with `safeUpdate`. |
 
-## The Primary Director
+## The Active Director
 
-Every Draw Steel module built on CTLib runs its Director side on one Director: the **Primary Director**, picked in CTLib's settings. The first Director to load claims the seat, and while the chosen Director is logged out, Foundry's active GM stands in. The writes above go to that Director too.
+Every Draw Steel module built on CTLib runs its Director side on one Director: Foundry's **active GM**, the highest-ranked Gamemaster logged in, the same one the Draw Steel system and Foundry itself use. The writes above go to that Director too.
 
 | Function | What it does |
 |---|---|
-| `primaryGM()` | The User acting as Primary Director right now, or `null` with no Director logged in. |
-| `isPrimaryGM()` | `true` on the Primary Director's client. Gate world-changing hooks on it so only one client acts. |
-| `executeAsDirector(socket, handler, ...args)` | Runs a handler of your own socketlib socket on the Primary Director's client. |
+| `primaryGM()` | The active Director right now (`game.users.activeGM`), or `null` with no Director logged in. |
+| `isPrimaryGM()` | `true` on the active Director's client. Gate world-changing hooks on it so only one client acts. |
+| `executeAsDirector(socket, handler, ...args)` | Runs a handler of your own socketlib socket on the active Director's client. |
 
 ```js
 Hooks.on('updateCombat', (combat, changes) => {
