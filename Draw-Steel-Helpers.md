@@ -37,6 +37,19 @@ Helpers that know how the Draw Steel system stores things: squads, Stamina, size
 | `tierOf(total)` | The tier a power roll total reaches: 11 or lower is tier 1, 12 to 16 tier 2, 17 or higher tier 3. |
 | `parsePowerRollState(element)` | Reads the ability roll in a rendered chat message: `{ originalTotal, originalNet, baseFormula, baseTooltip, isCritical }`, where `originalNet` is 1 for a bane and -1 for an edge, and the formula has that bonus taken back out. `null` when the message has no ability roll. |
 
+## Summons and companions
+
+CTLib marks every token an ability's summon places with the ability that summoned it, whether the summon came from the ability's Summon button or a portfolio summon. Summons the system imports from a compendium also carry the system's own `summonSource` flag, which these read too.
+
+| Function | Returns |
+|---|---|
+| `summonSourceOf(tokenOrActor)` | The uuid of the ability (or actor) that summoned it, or `null`. |
+| `isSummoned(tokenOrActor)` | Whether it was summoned. |
+| `summonerOf(tokenOrActor)` | The actor that summoned it, or `null`. |
+| `summonsOf(actor, { abilityUuid })` | The tokens on the scene `actor` summoned, or only those one ability summoned. |
+| `masterOf(companion)` | A companion's hero, or `null`. |
+| `companionsOf(hero)` | The tokens on the scene of the hero's companions. |
+
 ## Finding actors and monsters
 
 | Function | Returns |
